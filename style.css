@@ -239,6 +239,13 @@ details p{padding:0 40px 24px 0;max-width:64ch}
 footer{background:var(--red);color:#fff;font-size:15px;padding-bottom:34px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px}
 .foot a{margin-right:22px;text-underline-offset:4px}
+.foot button{text-decoration:underline;text-underline-offset:4px}
+
+/* cookie choice */
+.consent{position:fixed;right:16px;bottom:16px;z-index:30;width:min(400px,calc(100vw - 32px));background:#fff;color:var(--ink);padding:18px 20px;border-radius:16px;box-shadow:0 10px 36px rgba(23,25,27,.24);font-size:15px;line-height:1.5}
+.consent div{display:flex;gap:10px;margin-top:14px}
+.consent button{flex:1;min-height:44px;border:2px solid var(--ink);border-radius:999px;font-weight:600;transition:background .25s,color .25s}
+.consent button:hover{background:var(--ink);color:#fff}
 
 @media (max-width:1050px){
   .planner{grid-template-columns:1fr}

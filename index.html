@@ -7,7 +7,7 @@
 <meta name="description" content="Plan a kitchen in SketchUp and get the cabinets, parts list, cutting plan, quotation and dimensioned drawings from the same model. Try PRO free for 2 days.">
 <meta name="theme-color" content="#c52e29">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.bunny.net; font-src https://fonts.bunny.net; img-src 'self' data: blob:; frame-src https://www.youtube-nocookie.com; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self' https://fonts.bunny.net; font-src https://fonts.bunny.net; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com; frame-src https://www.youtube-nocookie.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta property="og:title" content="SG Kitchen PRO | Kitchen design to cut list inside SketchUp">
 <meta property="og:description" content="Plan the room, build the kitchen, take it apart into panels, sheets, prices and drawings.">
 <meta property="og:type" content="website">
@@ -261,11 +261,17 @@
 
 <footer><div class="wrap foot">
   <p>© 2026 SketchupGurus. Kitchen design and production planning for SketchUp. Page describes version 1.87.0.</p>
-  <p><a href="mailto:sketchupgurus@gmail.com">Contact support</a><a href="mailto:sg@sketchupgurus.co.in?subject=License%20terms">License terms</a><a href="mailto:sg@sketchupgurus.co.in?subject=Privacy%20details">Privacy</a><a href="mailto:sg@sketchupgurus.co.in?subject=Refund%20policy">Refund policy</a></p>
+  <p><a href="mailto:sketchupgurus@gmail.com">Contact support</a><a href="mailto:sg@sketchupgurus.co.in?subject=License%20terms">License terms</a><a href="mailto:sg@sketchupgurus.co.in?subject=Privacy%20details">Privacy</a><a href="mailto:sg@sketchupgurus.co.in?subject=Refund%20policy">Refund policy</a><button type="button" id="consent-open">Cookie choices</button></p>
 </div></footer>
+
+<section class="consent" id="consent" aria-label="Cookie choices" hidden>
+  <p>Can we count your visit? Google Analytics uses cookies to show us how many people use this page and what they click.</p>
+  <div><button type="button" id="consent-no">Decline</button><button type="button" id="consent-yes">Accept</button></div>
+</section>
 
 <script src="three.min.js" defer></script>
 <script src="kitchen.js" defer></script>
 <script src="app.js" defer></script>
+<script src="analytics.js" defer></script>
 </body>
 </html>
