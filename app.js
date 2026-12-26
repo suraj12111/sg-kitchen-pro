@@ -395,9 +395,9 @@
   function per() {
     var n = +$('#kpy').value, d = function (v) { return '$' + v.toFixed(2); };
     $('#o-kpy').textContent = n;
-    $('#k-year').textContent = d(49 / n) + ' per kitchen';
+    $('#k-year').textContent = d(59 / n) + ' per kitchen';
     $('#k-life').textContent = d(169 / (n * 5)) + ' per kitchen over 5 years';
-    $('#kpy-line').textContent = n === 1 ? 'One kitchen a year: $49 for the tools.' : n + ' kitchens a year puts PRO at ' + d(49 / n) + ' each.';
+    $('#kpy-line').textContent = n === 1 ? 'One kitchen a year: $59 for the tools.' : n + ' kitchens a year puts PRO at ' + d(59 / n) + ' each.';
   }
   $('#kpy').addEventListener('input', per); per();
 
