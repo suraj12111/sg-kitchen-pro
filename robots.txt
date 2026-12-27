@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sgkitchenpro.sketchupgurus.co.in/sitemap.xml

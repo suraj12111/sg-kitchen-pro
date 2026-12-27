@@ -321,7 +321,7 @@
   var shelf = $('#shelf');
   LIB.forEach(function (c, i) {
     var f = document.createElement('figure'), im = new Image(), t = document.createElement('figcaption');
-    im.src = 'cabinets/' + c[0] + '.webp'; im.alt = ''; im.draggable = false; t.textContent = c[1];
+    im.src = 'cabinets/' + c[0] + '.webp'; im.alt = c[1] + ' kitchen cabinet, 3D model'; im.draggable = false; t.textContent = c[1];
     f.append(im, t); f.style.transitionDelay = Math.min(i, 9) * 60 + 'ms'; shelf.appendChild(f);
   });
   var grab = null;
