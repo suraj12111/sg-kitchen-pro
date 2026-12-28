@@ -173,8 +173,23 @@
     var q = K.quote(model, rates());
     goal = { cabs: model.count, panels: model.panels.length, sheets: model.sheets.length, total: q.total };
     model.q = q;
+    compare(Math.round(q.total));
     tabContent();
   }
+  // what the last change and all changes since the mark add or save
+  var settled = null, mark = null, idle;
+  function diff(v) { v = Math.round(v); return v ? money(Math.abs(v)) + (v > 0 ? ' more' : ' less') : 'no difference'; }
+  function compare(total) {
+    if (mark === null) { settled = mark = total; return; }
+    clearTimeout(idle);
+    $('#delta').textContent = 'Last change: ' + diff(total - settled) + '. All changes: ' + diff(total - mark) + '.';
+    idle = setTimeout(function () { settled = total; }, 700);
+  }
+  $('#mark').addEventListener('click', function () {
+    clearTimeout(idle); settled = mark = Math.round(model.q.total);
+    $('#delta').textContent = 'Comparing from ' + money(mark) + '.';
+  });
+
   function frameTry() {
     var o = model.opt, L = o.layout, T = tryView.t, ex = T.explode;
     var isl = o.island && L !== 'U';
@@ -246,6 +261,45 @@
       bill($('table', p), model.q);
     }
   }
+
+  /* ---------- client PDF preview ---------- */
+  var cName = $('#c-name'), cColor = $('#c-color'), cPrice = $('#c-price');
+  function brand() {
+    var c = cColor.value, n = parseInt(c.slice(1), 16), lum = (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255;
+    $$('.page').forEach(function (p) { p.style.setProperty('--c', c); p.style.setProperty('--on', lum > 0.6 ? '#17191b' : '#fff'); });
+    $$('[data-c=name]').forEach(function (b) { b.textContent = cName.value.trim() || 'Your Studio'; });
+    $('#c-total').textContent = money(Math.max(0, parseFloat(cPrice.value) || 0));
+  }
+  function proposal() {
+    var o = model.opt, on = $('[data-pfinish][aria-pressed=true]'), cv = $('#c-view'), ctx = cv.getContext('2d');
+    $('#c-layout').textContent = { straight: 'Straight', L: 'L-shape', U: 'U-shape' }[o.layout] + ', ' + len(o.width) + (o.layout === 'straight' ? '' : ' × ' + len(o.side));
+    $('#c-cabs').textContent = model.count;
+    $('#c-front').textContent = on.textContent; $('#c-chip').className = 'sw-' + on.dataset.pfinish;
+    function put(src, w, h) {
+      // a tall phone view has empty space above and below the kitchen
+      var ch = Math.min(h, w * 0.74), sy = clamp(h * 0.47 - ch / 2, 0, h - ch), s = Math.min(cv.width / w, cv.height / ch);
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(src, 0, sy, w, ch, (cv.width - w * s) / 2, (cv.height - ch * s) / 2, w * s, ch * s);
+    }
+    if (tryView) {
+      if (!tryView.W) tryView.resize();
+      var T = tryView.t, ex = T.explode, v = Object.assign({}, tryView.v);
+      T.explode = 0; frameTry(); Object.assign(tryView.v, T); tryView.v.open = 0;
+      tryView.frame(0, false);
+      if (tryView.W) put(tryView.canvas, tryView.canvas.width, tryView.canvas.height);
+      T.explode = ex; frameTry(); Object.assign(tryView.v, v);
+    } else { var im = new Image(); im.onload = function () { put(im, im.width, im.height); }; im.src = 'kitchen.jpg'; }
+    var svg = $('#c-plan'), isl = o.island && o.layout !== 'U', ph = o.layout === 'straight' ? (isl ? 2700 : 700) : Math.max(o.side, isl ? 2700 : 0);
+    svg.textContent = ''; svg.setAttribute('viewBox', '-80 -80 ' + (o.width + 160) + ' ' + (ph + 160));
+    model.cabs.forEach(function (c) {
+      if (c.type === 'wall') return;
+      var d = c.d + 19, r = c.run === 'A' ? [c.x, 0, c.w, d] : c.run === 'B' ? [0, c.z - c.w, d, c.w] : c.run === 'C' ? [c.x - d, c.z, d, c.w] : [c.x - c.w, c.z - d, c.w, d];
+      el('rect', { x: r[0], y: r[1], width: Math.max(1, r[2]), height: Math.max(1, r[3]) }, svg);
+    });
+    el('path', { d: (o.layout === 'straight' ? 'M0 0' : 'M0 ' + o.side + 'V0') + 'H' + o.width + (o.layout === 'U' ? 'V' + o.side : '') }, svg);
+  }
+  $('#brand-form').addEventListener('submit', function (e) { e.preventDefault(); });
+  $('#brand-form').addEventListener('input', brand); brand();
 
   function cutting(box) {
     box.textContent = '';
@@ -405,11 +459,12 @@
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (e.target === story) { storyOn = e.isIntersecting; }
+      else if (e.target.id === 'client-pdf') { if (e.isIntersecting) proposal(); }
       else if (e.target.id === 'p-3d') tryOn = e.isIntersecting;
       else if (e.isIntersecting) { shelf.classList.add('in'); io.unobserve(shelf); }
     });
   });
-  io.observe(story); io.observe($('#p-3d')); io.observe(shelf);
+  io.observe(story); io.observe($('#p-3d')); io.observe($('#client-pdf')); io.observe(shelf);
   addEventListener('resize', function () { if (view) { view.resize(); tryView.resize(); } });
   replan();
 

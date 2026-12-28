@@ -66,6 +66,8 @@
     "Cut list with edge-band deductions",
     "Sheet cutting plans with grain, kerf and trim",
     "Printable quotation",
+     "Live price estimate while planning",
+     "Client PDF with logo, 3D views, plan, materials and price",
     "Dimensioned DXF and drilling CSV",
     "Gola and grip profile handleless kitchens"
    ],
@@ -285,11 +287,43 @@
           <div><dt>Sheets</dt><dd id="s-sheets">0</dd></div>
           <div class="sum"><dt>Materials and hardware</dt><dd id="s-total">$0</dd></div>
         </dl>
+        <div class="compare"><p id="delta" role="status">Change something to see what it does to the price.</p><button type="button" id="mark">Compare from here</button></div>
       </div>
     </div>
     <p class="after">You just did this in a browser with three layouts and a handful of cabinets. <a data-trial href="https://drive.google.com/file/d/1a3KsZl0xgD1jCmRiyzhbELBw2XUsfdQ2/view?usp=drive_link">Get the full planner free for 2 days</a></p>
+    <dl class="extras">
+      <div><dt>Price while you plan</dt><dd>Enter your own selling prices once. The planner shows the estimated total and what each change adds or saves.</dd></div>
+      <div><dt>3D beside the plan</dt><dd>The kitchen in 3D follows every change of size, layout, door style, colour and appliance.</dd></div>
+      <div><dt>Click to edit</dt><dd>Click a cabinet to change its width, turn doors into drawers, or swap its place with another.</dd></div>
+      <div><dt>Profiles included</dt><dd>Choose Gola or grip profiles for one cabinet or the whole kitchen, and see them in 3D before you build.</dd></div>
+    </dl>
   </div>
 </section>
+
+<!-- Client PDF, filled from the visitor's demo kitchen -->
+<section class="client" id="client-pdf"><div class="wrap client-grid">
+  <div class="exhibit-text">
+    <h2>Kitchen presentation PDF with your logo</h2>
+    <p>Client PDF turns the plan into one file for your client: your logo and colour, 3D views, plan, materials and price. Type the price yourself or take it from the quotation of the built kitchen.</p>
+    <form class="brand-form" id="brand-form" autocomplete="off">
+      <label>Your company <input type="text" id="c-name" maxlength="28" value="Your Studio"></label>
+      <label>Your colour <input type="color" id="c-color" value="#1f4d3a"></label>
+      <label>Price for the client <span>$<input type="number" id="c-price" min="0" max="999999" value="6900" inputmode="decimal"></span></label>
+    </form>
+    <p class="fine">A simplified preview with an example price. It uses the kitchen you planned above, and nothing you type leaves this page.</p>
+  </div>
+  <div class="pages">
+    <article class="page" aria-label="Preview of the cover page">
+      <header><b data-c="name">Your Studio</b><span>Kitchen proposal</span></header>
+      <canvas id="c-view" width="1200" height="700" role="img" aria-label="3D view of the kitchen you planned"></canvas>
+    </article>
+    <article class="page" aria-label="Preview of the plan and price page">
+      <header><b data-c="name">Your Studio</b><span>Plan and price</span></header>
+      <div class="page-body"><svg id="c-plan" role="img" aria-label="Floor plan of the kitchen you planned"></svg>
+      <dl><div><dt>Layout</dt><dd id="c-layout"></dd></div><div><dt>Cabinets</dt><dd id="c-cabs"></dd></div><div><dt>Fronts</dt><dd><i id="c-chip"></i><span id="c-front"></span></dd></div><div class="c-total"><dt>Price</dt><dd id="c-total"></dd></div></dl></div>
+    </article>
+  </div>
+</div></section>
 
 <!-- Library -->
 <section class="library" id="cabinets">
@@ -356,7 +390,7 @@
     <article class="plan">
       <h3>1-Year PRO</h3>
       <p class="price">$59</p><p class="per-k" id="k-year"></p>
-      <ul><li>Kitchen Planner and all cabinets</li><li>Materials, grain, Gola and grip profiles</li><li>Cut list, sheet cutting and quotation</li><li>Drawings, DXF and labels</li><li>Email support</li></ul>
+      <ul><li>Kitchen Planner and all cabinets</li><li>Materials, grain, Gola and grip profiles</li><li>Cut list, sheet cutting and quotation</li><li>Client PDF with your logo</li><li>Drawings, DXF and labels</li><li>Email support</li></ul>
       <a class="btn btn-line" href="https://suraj12111.gumroad.com/l/sgkitchen" target="_blank" rel="noopener noreferrer">Buy 1-Year PRO</a>
     </article>
     <article class="plan best">
